@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جدول حصص التيمز - مدرسة امريش</title>
+    
+    <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/e/ee/Coat_of_arms_of_State_of_Palestine_%28Official%29.png">
+
+    <style>
+        :root {
+            --bg-gray: #f4f7f6;
+            --color-class-1: #90e0ef;
+            --color-class-2: #00b4d8;
+            --color-class-3: #0096c7;
+            --color-class-4: #0077b6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-gray);
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background-color: white;
+            width: 100%;
+            max-width: 1100px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #333;
+            padding-bottom: 15px;
+        }
+
+        .header-side-text { font-size: 0.9rem; font-weight: bold; text-align: center; flex: 1; line-height: 1.6; color: #222; }
+        
+        .logo-container { flex: 1; text-align: center; }
+        .logo-container img { 
+            height: 120px; 
+            width: auto; 
+            max-width: 100%; 
+        }
+        
+        .header-spacer { flex: 1; }
+
+        .title-section h1 { font-size: 1.7rem; margin: 15px 0 5px; color: #000; }
+        .title-section h2 { font-size: 1.3rem; color: var(--color-class-4); margin: 0; }
+        .info { margin: 10px 0 25px; color: #555; font-weight: 500; font-size: 1rem; border-bottom: 1px dashed #ccc; padding-bottom: 10px; }
+
+        table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 10px; }
+        th, td { border: 1px solid #dee2e6; padding: 12px 5px; text-align: center; vertical-align: middle; }
+        
+        .subject-col { background-color: #f8f9fa; font-weight: bold; width: 18%; color: #333; }
+        
+        .head-1 { background-color: var(--color-class-1); color: white; }
+        .head-2 { background-color: var(--color-class-2); color: white; }
+        .head-3 { background-color: var(--color-class-3); color: white; }
+        .head-4 { background-color: var(--color-class-4); color: white; }
+
+        .teacher-link {
+            padding: 8px 14px;
+            border-radius: 6px;
+            display: inline-block;
+            margin: 3px;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            font-weight: 500;
+            color: white;
+        }
+        .teacher-link:hover { filter: brightness(0.85); transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+
+        .btn-class-1 { background-color: var(--color-class-1); }
+        .btn-class-2 { background-color: var(--color-class-2); }
+        .btn-class-3 { background-color: var(--color-class-3); }
+        .btn-class-4 { background-color: var(--color-class-4); }
+
+        @media screen and (max-width: 768px) {
+            .header-top { flex-direction: column; gap: 15px; }
+            .header-side-text { text-align: center; order: 2; }
+            .logo-container { order: 1; }
+            .logo-container img { height: 100px; }
+            .header-spacer { display: none; }
+            table { display: none; }
+            .mobile-cards { display: block; }
+            .class-card { background: #fff; border: 2px solid; border-radius: 12px; margin-bottom: 25px; overflow: hidden; text-align: right; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+            .card-header { padding: 15px; font-size: 1.4rem; font-weight: bold; text-align: center; }
+            .card-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; border-bottom: 1px solid #eee; min-height: 50px; }
+            .card-row:last-child { border-bottom: none; }
+            .subject-name { font-weight: bold; color: #444; width: 40%; font-size: 1.05rem; }
+            .teachers-list { width: 60%; text-align: left; }
+            .card-1 { border-color: var(--color-class-1); }
+            .card-1 .card-header { background: var(--color-class-1); color: #fff; }
+            .card-2 { border-color: var(--color-class-2); }
+            .card-2 .card-header { background: var(--color-class-2); color: #fff; }
+            .card-3 { border-color: var(--color-class-3); }
+            .card-3 .card-header { background: var(--color-class-3); color: #fff; }
+            .card-4 { border-color: var(--color-class-4); }
+            .card-4 .card-header { background: var(--color-class-4); color: #fff; }
+        }
+
+        @media screen and (min-width: 769px) {
+            .mobile-cards { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    بسم الله الرحمن الرحيم <br> <br>
+    <div class="header-top">
+        <div class="header-side-text">
+            دولة فلسطين<br>
+            وزارة التربية والتعليم العالي<br>
+            مديرية جنوب الخليل
+        </div>
+        <div class="logo-container">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/ee/Coat_of_arms_of_State_of_Palestine_%28Official%29.png" alt="شعار دولة فلسطين الجديد">
+        </div>
+        <div class="header-spacer"></div>
+    </div>
+
+    <div class="title-section">
+        <h1>مدرسة امريش الأساسية المختلطة</h1>
+        <h2>روابط حصص التيمز المباشرة</h2>
+        <div class="info">📅 العام الدراسي 2025 / 2026 م - الفصل الثاني</div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="border:none; background:white;"></th>
+                <th class="head-1">الصف الأول</th>
+                <th class="head-2">الصف الثاني</th>
+                <th class="head-3">الصف الثالث</th>
+                <th class="head-4">الصف الرابع</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="subject-col">التربية الإسلامية</td>
+                <td>-</td><td>-</td><td>-</td>
+                <td><a href="https://bit.ly/4t3bUKi" target="_blank" class="teacher-link btn-class-4">أماني</a></td>
+            </tr>
+            <tr>
+                <td class="subject-col">لغتنا الجميلة</td>
+                <td>
+                    <a href="https://tinyurl.com/ypynr6v2" target="_blank" class="teacher-link btn-class-1">مها</a>
+                    <a href="https://cutt.ly/gtOo8Db2" target="_blank" class="teacher-link btn-class-1">حنان</a>
+                </td>
+                <td>
+                    <a href="https://cutt.ly/LtOo4vWF" target="_blank" class="teacher-link btn-class-2">فاطمة</a>
+                    <a href="https://cutt.ly/ItOo42QD" target="_blank" class="teacher-link btn-class-2">مها</a>
+                </td>
+                <td><a href="https://cutt.ly/otOo7n4R" target="_blank" class="teacher-link btn-class-3">صابرين</a></td>
+                <td><a href="https://cutt.ly/ItOo7B35" target="_blank" class="teacher-link btn-class-4">أماني</a></td>
+            </tr>
+            <tr>
+                <td class="subject-col">English</td>
+                <td><a href="https://shorturl.at/LLtH0" target="_blank" class="teacher-link btn-class-1">سحر</a></td>
+                <td><a href="https://bit.ly/4s0pIEM" target="_blank" class="teacher-link btn-class-2">سحر</a></td>
+                <td><a href="https://bit.ly/47dpG4Q" target="_blank" class="teacher-link btn-class-3">فاطمة حجة</a></td>
+                <td><a href="https://bit.ly/3Pq0e62" target="_blank" class="teacher-link btn-class-4">فاطمة حجة</a></td>
+            </tr>
+            <tr>
+                <td class="subject-col">الرياضيات</td>
+                <td>
+                    <a href="https://shorturl.at/CudE2" target="_blank" class="teacher-link btn-class-1">ديانا</a>
+                    <a href="https://shorturl.at/HBDHO" target="_blank" class="teacher-link btn-class-1">رشا</a>
+                </td>
+                <td>
+                    <a href="https://shorturl.at/Mhgw4" target="_blank" class="teacher-link btn-class-2">ابتسام</a>
+                    <a href="https://shorturl.at/609dg" target="_blank" class="teacher-link btn-class-2">رشا</a>
+                </td>
+                <td><a href="https://cutt.ly/QtOo5nhQ" target="_blank" class="teacher-link btn-class-3">نائلة</a></td>
+                <td><a href="https://teams.microsoft.com/meet/33639436202707?p=dorw9Vms6wVLt7qJ8w" target="_blank" class="teacher-link btn-class-4">سهاد</a></td>
+            </tr>
+            <tr>
+                <td class="subject-col">علوم</td>
+                <td>-</td><td>-</td>
+                <td><a href="https://teams.microsoft.com/meet/36772663866134?p=uWOmEU8eY13nRgYrD7" target="_blank" class="teacher-link btn-class-3">نائلة</a></td>
+                <td><a href="https://teams.microsoft.com/meet/33639436202707?p=dorw9Vms6wVLt7qJ8w" target="_blank" class="teacher-link btn-class-4">سهاد</a></td>
+            </tr>
+            <tr>
+                <td class="subject-col">التنشئة</td>
+                <td>-</td><td>-</td>
+                <td><a href="https://cutt.ly/JtOpt9jO" target="_blank" class="teacher-link btn-class-3">آسيا</a></td>
+                <td><a href="https://cutt.ly/XtOpyG8a" target="_blank" class="teacher-link btn-class-4">آسيا</a></td>
+            </tr>
+            <tr>
+                <td class="subject-col">التربية الوطنية</td>
+                <td>-</td>
+                <td>
+                    <a href="https://cutt.ly/ptOpuQMs" target="_blank" class="teacher-link btn-class-2">آسيا </a>
+                    <a href="https://cutt.ly/PtOpifXD" target="_blank" class="teacher-link btn-class-2">حنان زغارنة</a>
+                </td>
+                <td>-</td><td>-</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="mobile-cards">
+        <div class="class-card card-1">
+            <div class="card-header">الصف الأول</div>
+            <div class="card-row"><span class="subject-name">لغتنا الجميلة</span><div class="teachers-list"><a href="https://tinyurl.com/ypynr6v2" target="_blank" class="teacher-link btn-class-1">مها</a><a href="https://cutt.ly/gtOo8Db2" target="_blank" class="teacher-link btn-class-1">حنان</a></div></div>
+            <div class="card-row"><span class="subject-name">English</span><div class="teachers-list"><a href="https://shorturl.at/LLtH0" target="_blank" class="teacher-link btn-class-1">سحر</a></div></div>
+            <div class="card-row"><span class="subject-name">الرياضيات</span><div class="teachers-list"><a href="https://shorturl.at/CudE2" target="_blank" class="teacher-link btn-class-1">ديانا</a><a href="https://shorturl.at/HBDHO" target="_blank" class="teacher-link btn-class-1">رشا</a></div></div>
+        </div>
+
+        <div class="class-card card-2">
+            <div class="card-header">الصف الثاني</div>
+            <div class="card-row"><span class="subject-name">لغتنا الجميلة</span><div class="teachers-list"><a href="https://cutt.ly/LtOo4vWF" target="_blank" class="teacher-link btn-class-2">فاطمة</a><a href="https://cutt.ly/ItOo42QD" target="_blank" class="teacher-link btn-class-2">مها</a></div></div>
+            <div class="card-row"><span class="subject-name">English</span><div class="teachers-list"><a href="https://bit.ly/4s0pIEM" target="_blank" class="teacher-link btn-class-2">سحر</a></div></div>
+            <div class="card-row"><span class="subject-name">الرياضيات</span><div class="teachers-list"><a href="https://shorturl.at/Mhgw4" target="_blank" class="teacher-link btn-class-2">ابتسام</a><a href="https://shorturl.at/609dg" target="_blank" class="teacher-link btn-class-2">رشا</a></div></div>
+            <div class="card-row"><span class="subject-name">التربية الوطنية</span><div class="teachers-list"><a href="https://cutt.ly/ptOpuQMs" target="_blank" class="teacher-link btn-class-2">آسيا</a><a href="https://cutt.ly/PtOpifXD" target="_blank" class="teacher-link btn-class-2">حنان</a></div></div>
+        </div>
+
+        <div class="class-card card-3">
+            <div class="card-header">الصف الثالث</div>
+            <div class="card-row"><span class="subject-name">لغتنا الجميلة</span><div class="teachers-list"><a href="https://cutt.ly/otOo7n4R" target="_blank" class="teacher-link btn-class-3">صابرين</a></div></div>
+            <div class="card-row"><span class="subject-name">English</span><div class="teachers-list"><a href="https://bit.ly/47dpG4Q" target="_blank" class="teacher-link btn-class-3">فاطمة حجة</a></div></div>
+            <div class="card-row"><span class="subject-name">الرياضيات</span><div class="teachers-list"><a href="https://cutt.ly/QtOo5nhQ" target="_blank" class="teacher-link btn-class-3">نائلة</a></div></div>
+            <div class="card-row"><span class="subject-name">علوم</span><div class="teachers-list"><a href="https://teams.microsoft.com/meet/36772663866134?p=uWOmEU8eY13nRgYrD7" target="_blank" class="teacher-link btn-class-3">نائلة</a></div></div>
+            <div class="card-row"><span class="subject-name">التنشئة</span><div class="teachers-list"><a href="https://cutt.ly/JtOpt9jO" target="_blank" class="teacher-link btn-class-3">آسيا</a></div></div>
+        </div>
+
+        <div class="class-card card-4">
+            <div class="card-header">الصف الرابع</div>
+            <div class="card-row"><span class="subject-name">التربية الإسلامية</span><div class="teachers-list"><a href="https://bit.ly/4t3bUKi" target="_blank" class="teacher-link btn-class-4">أماني</a></div></div>
+            <div class="card-row"><span class="subject-name">لغتنا الجميلة</span><div class="teachers-list"><a href="https://cutt.ly/ItOo7B35" target="_blank" class="teacher-link btn-class-4">أماني</a></div></div>
+            <div class="card-row"><span class="subject-name">English</span><div class="teachers-list"><a href="https://bit.ly/3Pq0e62" target="_blank" class="teacher-link btn-class-4">فاطمة حجة</a></div></div>
+            <div class="card-row"><span class="subject-name">الرياضيات</span><div class="teachers-list"><a href="https://teams.microsoft.com/meet/33639436202707?p=dorw9Vms6wVLt7qJ8w" target="_blank" class="teacher-link btn-class-4">سهاد</a></div></div>
+            <div class="card-row"><span class="subject-name">علوم</span><div class="teachers-list"><a href="https://teams.microsoft.com/meet/33639436202707?p=dorw9Vms6wVLt7qJ8w" target="_blank" class="teacher-link btn-class-4">سهاد</a></div></div>
+            <div class="card-row"><span class="subject-name">التنشئة</span><div class="teachers-list"><a href="https://cutt.ly/XtOpyG8a" target="_blank" class="teacher-link btn-class-4">آسيا</a></div></div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
